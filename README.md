@@ -90,18 +90,3 @@ npm run lint && npm run typecheck
    keyless `GET /api/verdicts` for integrators (Next.js on Vercel).
 3. **grocery-helper integration** — a `price_verdict` on each offer at serve time, shown in
    the app as a badge like the Bio pill.
-
-## Experience Gained
-
-- Designed a **zero-infrastructure data pipeline**: GitHub Actions as the scheduled runtime,
-  a git repository as an append-only, auditable datastore, and a derived JSON index as the
-  query layer — no servers, no managed database, $0/month.
-- Built a **price-history dataset over time** (11 weekly snapshots so far, 2026-W27 to W37) from
-  a source that wipes itself weekly, matching products across weeks with a ported, unit-tested
-  text normalization (unicode-aware `\w`/`\b` parity between Python and JavaScript regexes).
-- Added **data-quality guardrails that fail loudly**: sample-fallback detection refuses
-  to commit poisoned weeks, and failures open a deduplicated GitHub issue instead of passing
-  quietly.
-- Wired **producer/consumer decoupling between two services** — this pipeline consumes a
-  public API owned by another project and will serve verdicts back to it, so each side can
-  deploy on its own.
