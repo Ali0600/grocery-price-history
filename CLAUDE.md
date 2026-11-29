@@ -11,8 +11,7 @@ is the derived per-product index. See [README.md](README.md) for the architectur
 
 ## Non-negotiables
 - **Privacy: snapshots must never contain location data.** The upstream `OfferOut` carries
-  `store_name` (a branch name that can reveal the scraped neighbourhood — the PLZ there is
-  personal, env-driven, and was history-purged from that repo). `mapOffer` in
+  `store_name` (a branch name that can reveal the scraped neighbourhood). `mapOffer` in
   `src/collect.ts` therefore **whitelists** fields one-by-one; never switch it to a spread/
   delete approach, and never add store/branch/PLZ/coordinate fields. The vitest privacy test
   and the first-snapshot grep in the verification steps guard this.

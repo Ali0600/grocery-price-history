@@ -23,8 +23,8 @@ explicit allowlist instead of `{...offer}` + `delete` — so a *future* upstream
 (coordinates, a market code) cannot leak into the published dataset by default; it would
 have to be added deliberately.
 
-**Why it came up:** this repo is public and the source repo's postal code was once
-history-purged; the snapshots must stay location-free forever.
+**Why it came up:** this repo is public, and an upstream branch name can reveal where the
+data was scraped; the snapshots must stay location-free forever.
 
 **Takeaway:** when republishing data derived from a richer source, default-deny: an
 allowlist mapper plus a test asserting banned keys are absent turns "we remembered to strip
